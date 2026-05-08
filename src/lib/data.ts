@@ -1,33 +1,6 @@
 import { createServerSupabaseClient } from "./supabase-server";
 import type { Profile, Project, Pitch, Notification, Conversation, Message } from "./types";
 
-export const CATEGORIES = [
-  "All",
-  "Web Development",
-  "Mobile",
-  "AI / Machine Learning",
-  "Browser Extensions",
-  "Bots & Automation",
-  "Automation",
-  "Design",
-  "Backend",
-  "Data",
-  "DevOps",
-];
-
-export const VIBE_TOOLS = [
-  "All Tools",
-  "Cursor",
-  "Claude",
-  "v0",
-  "Lovable",
-  "Bolt",
-  "Replit",
-  "Figma AI",
-  "Windsurf",
-  "GitHub Copilot",
-];
-
 // ─── Projects ────────────────────────────────────────────────────────────────
 
 export async function getProjects(filters?: {

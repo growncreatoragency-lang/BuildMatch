@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { CATEGORIES } from "@/lib/data";
+import { CATEGORIES } from "@/lib/constants";
 import { ArrowLeft, Plus, X } from "lucide-react";
 import { createProject } from "@/lib/actions/projects";
 

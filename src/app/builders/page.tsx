@@ -1,7 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BuilderCard from "@/components/BuilderCard";
-import { getBuilders, VIBE_TOOLS } from "@/lib/data";
+import { getBuilders } from "@/lib/data";
+import { VIBE_TOOLS } from "@/lib/constants";
 import Link from "next/link";
 import { Search, Users } from "lucide-react";
 

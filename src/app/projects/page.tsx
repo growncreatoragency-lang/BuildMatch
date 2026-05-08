@@ -1,7 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProjectCard from "@/components/ProjectCard";
-import { getProjects, CATEGORIES } from "@/lib/data";
+import { getProjects } from "@/lib/data";
+import { CATEGORIES } from "@/lib/constants";
 import Link from "next/link";
 import { Plus, Search, Briefcase } from "lucide-react";
 
