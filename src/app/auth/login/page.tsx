@@ -29,26 +29,16 @@ export default function LoginPage() {
     }
   }
 
-  async function handleGithubLogin() {
-    setLoading(true);
-    await supabase.auth.signInWithOAuth({
-      provider: "github",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-  }
-
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Top bar */}
       <div className="p-4">
         <Link href="/" className="inline-flex items-center gap-2 font-bold text-xl">
-          <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
             <Zap className="w-5 h-5 text-white" />
           </div>
-          <span className="text-slate-900">Build</span>
-          <span className="text-indigo-600">Match</span>
+          <span className="text-slate-900">GovWin</span>
+          <span className="text-blue-600">AI</span>
         </Link>
       </div>
 
@@ -63,26 +53,7 @@ export default function LoginPage() {
                 <ArrowLeft size={14} /> Back
               </Link>
               <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-              <p className="text-slate-500 text-sm mt-1">Log in to your BuildMatch account</p>
-            </div>
-
-            {/* GitHub OAuth */}
-            <button
-              onClick={handleGithubLogin}
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-3 border border-slate-300 rounded-xl py-3 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors mb-5 disabled:opacity-50"
-            >
-              <Github size={18} />
-              Continue with GitHub
-            </button>
-
-            <div className="relative mb-5">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200" />
-              </div>
-              <div className="relative flex justify-center text-xs text-slate-400 bg-white px-3">
-                or continue with email
-              </div>
+              <p className="text-slate-500 text-sm mt-1">Log in to your GovWin AI account</p>
             </div>
 
             {/* Email form */}
@@ -104,8 +75,8 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    placeholder="you@example.com"
-                    className="w-full pl-9 pr-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    placeholder="you@company.com"
+                    className="w-full pl-9 pr-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -113,7 +84,7 @@ export default function LoginPage() {
               <div>
                 <div className="flex justify-between mb-1.5">
                   <label className="text-sm font-medium text-slate-700">Password</label>
-                  <Link href="#" className="text-xs text-indigo-600 hover:underline">
+                  <Link href="#" className="text-xs text-blue-600 hover:underline">
                     Forgot password?
                   </Link>
                 </div>
@@ -124,7 +95,7 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     placeholder="••••••••"
-                    className="w-full pr-10 pl-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full pr-10 pl-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                   <button
                     type="button"
@@ -139,7 +110,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-xl hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Signing in…" : "Sign in"}
               </button>
@@ -147,7 +118,7 @@ export default function LoginPage() {
 
             <p className="text-center text-sm text-slate-500 mt-5">
               Don&apos;t have an account?{" "}
-              <Link href="/auth/signup" className="text-indigo-600 font-semibold hover:underline">
+              <Link href="/auth/signup" className="text-blue-600 font-semibold hover:underline">
                 Sign up free
               </Link>
             </p>
