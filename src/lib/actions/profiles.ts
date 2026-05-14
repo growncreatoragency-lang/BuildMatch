@@ -13,21 +13,18 @@ export async function updateProfile(formData: FormData) {
 
   const username = (formData.get("username") as string)?.trim().toLowerCase();
   const full_name = (formData.get("full_name") as string)?.trim();
+  const company_name = (formData.get("company_name") as string)?.trim();
   const bio = (formData.get("bio") as string)?.trim();
   const location = (formData.get("location") as string)?.trim() || null;
-  const hourly_rate = formData.get("hourly_rate")
-    ? parseInt(formData.get("hourly_rate") as string, 10)
-    : null;
-  const portfolio_url = (formData.get("portfolio_url") as string)?.trim() || null;
-  const github_url = (formData.get("github_url") as string)?.trim() || null;
-  const skillsRaw = (formData.get("skills") as string) || "";
-  const toolsRaw = (formData.get("tools") as string) || "";
 
-  const skills = skillsRaw
+  const naicsRaw = (formData.get("naics_codes") as string) || "";
+  const certsRaw = (formData.get("certifications") as string) || "";
+
+  const naics_codes = naicsRaw
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const tools = toolsRaw
+  const certifications = certsRaw
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);
@@ -43,13 +40,11 @@ export async function updateProfile(formData: FormData) {
     .update({
       username: username || null,
       full_name: full_name || null,
+      company_name: company_name || null,
       bio: bio || null,
       location,
-      hourly_rate,
-      portfolio_url,
-      github_url,
-      skills,
-      tools,
+      naics_codes,
+      certifications,
     })
     .eq("id", user.id);
 
@@ -62,7 +57,6 @@ export async function updateProfile(formData: FormData) {
 
   revalidatePath("/profile/edit");
   revalidatePath("/dashboard");
-  if (username) revalidatePath(`/builders/${username}`);
   return { success: true };
 }
 
@@ -73,32 +67,29 @@ export async function completeOnboarding(formData: FormData) {
   } = await supabase.auth.getUser();
   if (!user) return { error: "Unauthorized" };
 
-  const role = formData.get("role") as "builder" | "poster";
   const full_name = (formData.get("full_name") as string)?.trim();
+  const company_name = (formData.get("company_name") as string)?.trim();
   const username = (formData.get("username") as string)?.trim().toLowerCase();
   const bio = (formData.get("bio") as string)?.trim() || null;
   const location = (formData.get("location") as string)?.trim() || null;
-  const skillsRaw = (formData.get("skills") as string) || "";
-  const toolsRaw = (formData.get("tools") as string) || "";
-  const hourly_rate = formData.get("hourly_rate")
-    ? parseInt(formData.get("hourly_rate") as string, 10)
-    : null;
+  const naicsRaw = (formData.get("naics_codes") as string) || "";
+  const certsRaw = (formData.get("certifications") as string) || "";
 
-  if (!role || !["builder", "poster"].includes(role)) {
-    return { error: "Please select a role." };
-  }
   if (!full_name || full_name.length < 2) {
     return { error: "Please enter your full name." };
+  }
+  if (!company_name || company_name.length < 2) {
+    return { error: "Please enter your company name." };
   }
   if (!username || !/^[a-z0-9_-]{3,30}$/.test(username)) {
     return { error: "Username must be 3–30 characters: letters, numbers, hyphens, underscores." };
   }
 
-  const skills = skillsRaw
+  const naics_codes = naicsRaw
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const tools = toolsRaw
+  const certifications = certsRaw
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);
@@ -106,14 +97,13 @@ export async function completeOnboarding(formData: FormData) {
   const { error } = await supabase
     .from("profiles")
     .update({
-      role,
       full_name,
+      company_name,
       username,
       bio,
       location,
-      skills,
-      tools,
-      hourly_rate,
+      naics_codes,
+      certifications,
       onboarding_complete: true,
     })
     .eq("id", user.id);

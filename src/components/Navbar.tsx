@@ -3,47 +3,33 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, Zap, MessageSquare } from "lucide-react";
+import { Menu, X, Zap, Search, LayoutDashboard } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
-import NotificationBell from "@/components/NotificationBell";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [unreadCount, setUnreadCount] = useState(0);
   const supabase = createClient();
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);
-      if (data.user) fetchUnread(data.user.id);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) fetchUnread(session.user.id);
-      else setUnreadCount(0);
     });
 
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  async function fetchUnread(userId: string) {
-    const { count } = await supabase
-      .from("notifications")
-      .select("*", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .is("read_at", null);
-    setUnreadCount(count ?? 0);
-  }
-
-  const isActive = (href: string) => pathname.startsWith(href);
+  const isActive = (href: string) => pathname === href;
 
   const navLinks = [
-    { href: "/projects", label: "Projects" },
-    { href: "/builders", label: "Builders" },
+    { href: "/search", label: "Find Contracts", icon: Search },
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   ];
 
   return (
@@ -52,11 +38,13 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-slate-900">Build</span>
-            <span className="text-indigo-600">Match</span>
+            <div className="flex items-baseline gap-1">
+              <span className="text-slate-900">GovWin</span>
+              <span className="text-blue-600">AI</span>
+            </div>
           </Link>
 
           {/* Desktop nav */}
@@ -65,10 +53,11 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(link.href) ? "text-indigo-600" : "text-slate-600 hover:text-slate-900"
+                className={`flex items-center gap-2 text-sm font-bold transition-colors ${
+                  isActive(link.href) ? "text-blue-600" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
+                <link.icon size={18} />
                 {link.label}
               </Link>
             ))}
@@ -78,41 +67,27 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <>
-                <NotificationBell count={unreadCount} />
-                <Link
-                  href="/messages"
-                  className={`text-sm font-medium transition-colors ${
-                    isActive("/messages") ? "text-indigo-600" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                  aria-label="Messages"
-                >
-                  <MessageSquare size={18} />
-                </Link>
-                <Link href="/dashboard" className="text-sm font-medium text-slate-600 hover:text-slate-900">
-                  Dashboard
-                </Link>
                 <button
                   onClick={() => supabase.auth.signOut()}
-                  className="text-sm font-medium text-slate-500 hover:text-slate-700"
+                  className="text-sm font-bold text-slate-500 hover:text-slate-700 px-4 py-2"
                 >
                   Sign out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/auth/login" className="text-sm font-medium text-slate-600 hover:text-slate-900">
+                <Link href="/auth/login" className="text-sm font-bold text-slate-600 hover:text-slate-900 px-4 py-2">
                   Log in
                 </Link>
-                <Link href="/auth/signup" className="bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
-                  Get started free
+                <Link href="/auth/signup" className="bg-blue-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-colors shadow-sm">
+                  Start Free
                 </Link>
               </>
             )}
           </div>
 
-          {/* Mobile: bell + toggle */}
-          <div className="flex items-center gap-1 md:hidden">
-            {user && <NotificationBell count={unreadCount} />}
+          {/* Mobile toggle */}
+          <div className="flex items-center md:hidden">
             <button
               className="p-2 rounded-lg text-slate-600 hover:text-slate-900"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -132,37 +107,27 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block text-sm font-medium text-slate-700 hover:text-indigo-600"
+              className="flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-blue-600 p-2"
             >
+              <link.icon size={18} />
               {link.label}
             </Link>
           ))}
           <div className="pt-3 border-t border-slate-100 space-y-2">
             {user ? (
-              <>
-                <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-slate-700">
-                  Dashboard
-                </Link>
-                <Link href="/messages" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-slate-700">
-                  Messages
-                </Link>
-                <Link href="/notifications" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-slate-700">
-                  Notifications {unreadCount > 0 && <span className="ml-1 text-xs bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded-full font-semibold">{unreadCount}</span>}
-                </Link>
-                <button
-                  onClick={() => { supabase.auth.signOut(); setMobileOpen(false); }}
-                  className="block text-sm text-slate-500"
-                >
-                  Sign out
-                </button>
-              </>
+              <button
+                onClick={() => { supabase.auth.signOut(); setMobileOpen(false); }}
+                className="w-full text-left text-sm font-bold text-slate-500 p-2"
+              >
+                Sign out
+              </button>
             ) : (
               <>
-                <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-slate-700">
+                <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="block text-sm font-bold text-slate-700 p-2">
                   Log in
                 </Link>
-                <Link href="/auth/signup" onClick={() => setMobileOpen(false)} className="block bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-lg text-center">
-                  Get started free
+                <Link href="/auth/signup" onClick={() => setMobileOpen(false)} className="block bg-blue-600 text-white text-sm font-bold px-4 py-3 rounded-xl text-center">
+                  Start Free
                 </Link>
               </>
             )}

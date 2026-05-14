@@ -1,26 +1,8 @@
-export const CATEGORIES = [
-  "All",
-  "Web Development",
-  "Mobile",
-  "AI / Machine Learning",
-  "Browser Extensions",
-  "Bots & Automation",
-  "Automation",
-  "Design",
-  "Backend",
-  "Data",
-  "DevOps",
-] as const;
-
-export const VIBE_TOOLS = [
-  "All Tools",
-  "Cursor",
-  "Claude",
-  "v0",
-  "Lovable",
-  "Bolt",
-  "Replit",
-  "Figma AI",
-  "Windsurf",
-  "GitHub Copilot",
-] as const;
+export const POPULAR_NAICS = [
+  { code: "541511", label: "Custom Computer Programming" },
+  { code: "541512", label: "Computer Systems Design" },
+  { code: "541513", label: "Computer Facilities Management" },
+  { code: "541330", label: "Engineering Services" },
+  { code: "541611", label: "Admin & General Management Consulting" },
+  { code: "561210", label: "Facilities Support Services" },
+];
